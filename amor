@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Para Ti ❤️</title>
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: black;
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.mensaje {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  transform: translateY(-50%);
+  font-size: 30px;
+  font-weight: bold;
+  animation: aparecer 4s infinite alternate;
+}
+
+@keyframes aparecer {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="mensaje">
+Eres mi universo ✨<br>
+Mi estrella favorita 🌟<br>
+Mi infinito 💫<br>
+Mi razón de sonreír ❤️<br>
+Te amo más que todas las galaxias 🌌
+</div>
+
+<canvas id="galaxy"></canvas>
+
+<script>
+const canvas = document.getElementById("galaxy");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+
+for (let i = 0; i < 800; i++) {
+  stars.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    z: Math.random() * canvas.width
+  });
+}
+
+function draw() {
+  ctx.fillStyle = "black";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = "white";
+
+  for (let i = 0; i < stars.length; i++) {
+    let star = stars[i];
+
+    star.z -= 2;
+    if (star.z <= 0) {
+      star.z = canvas.width;
+    }
+
+    let k = 128.0 / star.z;
+    let px = star.x * k + canvas.width / 2;
+    let py = star.y * k + canvas.height / 2;
+
+    if (px >= 0 && px <= canvas.width && py >= 0 && py <= canvas.height) {
+      let size = (1 - star.z / canvas.width) * 3;
+      ctx.fillRect(px, py, size, size);
+    }
+  }
+
+  requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+
+</body>
+</html>
